@@ -22,3 +22,22 @@ d3.nest()
 `entries`는 인자로 가공할 데이터를 받는다. 선언형으로 데이터를 받기 때문에 `entries`메소드를 실행하기 전에는 이전에 선언한 메소드들이 실행되지 않는다.
 
 `nest`의 다른 메소드들을 보면서 좀더 깊이 있게 들어가보자. 
+```javascript
+const data = [
+  {name: 'owen', gender: 'male', age: 36},
+  {name: 'bbo', gender: 'female', age: 34},
+  {name: 'woo', gender: 'male', age: 20},
+  {name: 'sung', gender: 'female', age: 22}
+];
+
+d3.nest()
+  .key(d => Math.floor(d.gender/10))
+  .sortKey(d3.ascending)
+  .entries(data);
+
+d3.next()
+  .key(d => d.gender)
+  .key(d => d.age)
+  .rollup(v => v.age)
+  .entries(data);
+```
